@@ -3,17 +3,20 @@
    ========================================== */
 
 .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background: linear-gradient(135deg,
-            #f8fbff 0%,
-            #eef6ff 35%,
-            #ffffff 100%);
+    background: #020617;
 }
 
+.hero-title {
+    color: #F8FAFC;
+}
+
+.hero-title span {
+    color: #38BDF8;
+}
+
+.hero-description {
+    color: #CBD5E1;
+}
 /* =============================
    Animated Background
 ============================= */
@@ -495,4 +498,56 @@ display:none;
 
 }
 
+}
+
+/* =============================
+   Landing hero only: undo dashboard.css leak
+============================= */
+#home.hero {
+    min-height: 100vh;
+    margin: 0;
+    padding: 80px 0;
+    border: 0;
+    border-radius: 0;
+    background: #020617;
+}
+
+#home.hero::before {
+    width: auto;
+    height: auto;
+    inset: 0;
+    opacity: 1;
+    border-radius: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.12), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.18), transparent 30%),
+        radial-gradient(circle at 70% 80%, rgba(37, 99, 235, 0.08), transparent 40%);
+}
+
+/* =============================
+   Cursor effects
+============================= */
+.cursor-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,.18), transparent 65%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+#home:hover .cursor-glow {
+    opacity: 1;
+}
+
+.hero-image {
+    transition: transform .15s ease-out;
+}
+
+.feature-card:hover {
+    background-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(56,189,248,.18), transparent 60%);
 }

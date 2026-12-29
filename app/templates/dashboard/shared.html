@@ -1,0 +1,53 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Shared | VaultX{% endblock %}
+{% block content %}
+<style>
+    .share { max-width:760px; padding:28px; margin-bottom:20px; color:#e2e8f0; }
+    .share h2, .share h3 { color:inherit; margin-bottom:14px; }
+    [data-theme="light"] .share { color:#0f172a; }
+    .share select, .share input { padding:11px; border-radius:10px; border:1px solid #38bdf8; background:#fff; color:#0f172a; max-width:100%; }
+    .share button { padding:11px 18px; border:0; border-radius:10px; background:#0ea5e9; color:#fff; cursor:pointer; }
+    .share .item { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #8884; overflow-wrap:anywhere; }
+</style>
+
+<div class="dashboard-card share">
+    <h2>Share a document</h2>
+    <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <select name="document_id" required>
+            {% for d in documents %}<option value="{{ d.id }}">{{ d.original_name }}</option>{% endfor %}
+        </select>
+        <select name="hours">
+            <option value="1">1 hour</option>
+            <option value="24" selected>24 hours</option>
+            <option value="168">7 days</option>
+        </select>
+        <button {{ 'disabled' if not documents }}>Create link</button>
+    </form>
+</div>
+
+{% if new_link %}
+<div class="dashboard-card share">
+    <h3>Your link (shown only once)</h3>
+    <input type="text" readonly value="{{ new_link }}" onclick="this.select()" style="width:100%">
+    <p><img src="data:image/png;base64,{{ qr }}" alt="QR code" width="220" style="margin-top:14px"></p>
+    <p>Anyone with this link can download the file until it expires.</p>
+</div>
+{% endif %}
+
+<div class="dashboard-card share">
+    <h3>Your links</h3>
+    {% for link, doc, active in links %}
+        <div class="item">
+            <span>{{ doc.original_name }}</span>
+            <small>{{ 'Expires' if active else 'Expired' }} {{ link.expires_at | ist }} IST</small>
+            <form method="post">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button name="revoke" value="{{ link.id }}">Revoke</button>
+            </form>
+        </div>
+    {% else %}
+        <p>No links yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

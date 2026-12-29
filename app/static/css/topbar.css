@@ -216,10 +216,14 @@
 
     }
 
-    .search-box{
+    .search-box input {
+    color-scheme: dark;
+}
 
-        display:none;
-
-    }
-
+.search-box input:-webkit-autofill,
+.search-box input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 100px #1e293b inset;
+    caret-color: #fff;
+}
 }

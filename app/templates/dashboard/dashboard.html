@@ -37,7 +37,7 @@ Dashboard | VaultX
                     Upload
                 </a>
 
-                <a href="#" class="btn-secondary">
+                <a href="{{ url_for('dashboard.assistant') }}" class="btn-secondary">
                     <i class="fa-solid fa-robot"></i>
                     AI Scan
                 </a>
@@ -253,49 +253,17 @@ Dashboard | VaultX
                 </div>
 
                 <div class="timeline">
-
+                    {% for doc in notifications %}
                     <div class="timeline-item">
-
                         <i class="fa-solid fa-upload"></i>
-
                         <div>
-
-                            <h4>Passport Uploaded</h4>
-
-                            <p>2 minutes ago</p>
-
+                            <h4 style="overflow-wrap:anywhere">{{ doc.original_name }} uploaded</h4>
+                            <p>{{ doc.uploaded_at | ist }}</p>
                         </div>
-
                     </div>
-
-                    <div class="timeline-item">
-
-                        <i class="fa-solid fa-robot"></i>
-
-                        <div>
-
-                            <h4>OCR Completed</h4>
-
-                            <p>5 minutes ago</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="timeline-item">
-
-                        <i class="fa-solid fa-share-nodes"></i>
-
-                        <div>
-
-                            <h4>Document Shared</h4>
-
-                            <p>Yesterday</p>
-
-                        </div>
-
-                    </div>
-
+                    {% else %}
+                    <p>No activity yet.</p>
+                    {% endfor %}
                 </div>
 
             </div>
@@ -322,11 +290,11 @@ Dashboard | VaultX
 
         </p>
 
-        <button>
+        <a href="{{ url_for('dashboard.assistant') }}" style="display:block;text-align:center;text-decoration:none">
 
             Launch AI
 
-        </button>
+        </a>
 
     </div>
 
@@ -376,11 +344,10 @@ Dashboard | VaultX
                     QR Share
 
                 </a>
-
+            </a>    
 
 
         </div>
-
     </div>
 
 </div>
@@ -390,3 +357,4 @@ Dashboard | VaultX
 </div>
 
 {% endblock %}
+  

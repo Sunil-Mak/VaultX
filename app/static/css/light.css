@@ -1,0 +1,25 @@
+/* Light mode, calm and low glare. Affects light mode only. */
+html[data-theme="light"] body { background: #e7e9ee !important; }
+html[data-theme="light"] :is(.main-content, .dashboard-page) { background: transparent !important; }
+html[data-theme="light"] .net { display: none; }
+html[data-theme="light"] .cursor-glow {
+    background: radial-gradient(circle, rgba(71,98,140,.10), transparent 65%);
+}
+html[data-theme="light"] :is(.sidebar, .topbar) { background: #eef0f4; border-color: #d8dce3; }
+html[data-theme="light"] :is(.hero, .stat-card, .dashboard-card, .recent-documents, .recent-docs) {
+    background: #f3f4f7;
+    border: 1px solid #d8dce3;
+    box-shadow: 0 4px 14px rgba(30,41,59,.07);
+    color: #273244;
+}
+html[data-theme="light"] :is(.stat-card, .dashboard-card) { transition: translate .25s, box-shadow .25s; }
+html[data-theme="light"] :is(.stat-card, .dashboard-card):hover {
+    translate: 0 -4px; box-shadow: 0 10px 24px rgba(30,41,59,.13);
+}
+html[data-theme="light"] .hero::before { opacity: 0; }
+html[data-theme="light"] .hero h1 span { color: #3f5f8f; }
+html[data-theme="light"] :is(.sidebar-menu a.active, .hero a:first-of-type, .btn-primary) {
+    background: #47628c; box-shadow: none; color: #fff;
+}
+html[data-theme="light"] :is(.stat-card .icon, .stat-card i, .stat-icon) { filter: saturate(.45); }
+html[data-theme="light"] .stat-card > div:first-child { filter: saturate(.45); }

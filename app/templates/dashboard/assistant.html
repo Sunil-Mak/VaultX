@@ -1,0 +1,31 @@
+{% extends "base_dashboard.html" %}
+{% block title %}AI Assistant | VaultX{% endblock %}
+{% block content %}
+<style>
+    .ai { max-width:760px; padding:28px; margin-bottom:20px; color:#e2e8f0; }
+    .ai h2 { color:inherit; margin-bottom:14px; }
+    [data-theme="light"] .ai { color:#0f172a; }
+    .ai select, .ai textarea { width:100%; padding:11px; margin-bottom:12px; border-radius:10px; border:1px solid #38bdf8; background:#fff; color:#0f172a; font:inherit; }
+    .ai button { padding:11px 18px; border:0; border-radius:10px; background:#0ea5e9; color:#fff; cursor:pointer; }
+</style>
+
+<div class="dashboard-card ai">
+    <h2>AI Assistant</h2>
+    <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <select name="document_id">
+            <option value="">No document (general question)</option>
+            {% for d in documents %}
+                <option value="{{ d.id }}" {{ 'selected' if d.id == chosen }}>{{ d.original_name }}</option>
+            {% endfor %}
+        </select>
+        <textarea name="question" rows="4" maxlength="1000" placeholder="Ask: What is the expiry date?" required>{{ question }}</textarea>
+        <button>Ask</button>
+    </form>
+    <p style="margin-top:12px"><small>Chosen document's text is sent to Google Gemini. AI can be wrong; check important details.</small></p>
+</div>
+
+{% if answer %}
+<div class="dashboard-card ai" style="white-space:pre-wrap">{{ answer }}</div>
+{% endif %}
+{% endblock %}

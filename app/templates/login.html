@@ -6,6 +6,12 @@ Login | VaultX
 
 {% block content %}
 
+<style>
+    .google-btn { display:flex; gap:10px; justify-content:center; align-items:center; padding:13px; margin-bottom:18px; border-radius:12px; background:#fff; color:#1f2937; font-weight:600; text-decoration:none; }
+    .flash { margin-bottom:12px; color:#22c55e; }
+    .flash.danger { color:#ef4444; }
+</style>
+
 <section class="auth-page">
 
     <!-- Animated Background -->
@@ -96,6 +102,15 @@ Login | VaultX
                 Welcome back to VaultX.
 
             </p>
+
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+
+            <a href="{{ url_for('auth.google_login') }}" class="google-btn">
+                <i class="fa-brands fa-google"></i>
+                Continue with Google
+            </a>
 
             <form method="POST" class="auth-form">
 

@@ -64,3 +64,8 @@ htmlcov/
 # Flask
 # ==========================
 instance/
+
+.history/
+.env
+uploads/
+app/static/avatars/

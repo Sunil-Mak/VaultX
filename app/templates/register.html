@@ -6,6 +6,11 @@ Create Account | VaultX
 
 {% block content %}
 
+<style>
+    .flash { margin-bottom:12px; color:#22c55e; }
+    .flash.danger, .flash.warning { color:#ef4444; }
+</style>
+
 <section class="auth-page">
 
     <!-- Animated Background -->
@@ -98,6 +103,10 @@ Create Account | VaultX
                 Start protecting your identity today.
 
             </p>
+
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
 
             <form
                 method="POST"

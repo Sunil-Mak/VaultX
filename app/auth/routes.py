@@ -7,6 +7,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from ..extensions import db
 from ..models import User
 from . import auth_bp
+from .verify import start_signup
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -63,19 +64,7 @@ def register():
             flash("Email already registered.", "warning")
             return redirect(url_for("auth.register"))
 
-        new_user = User(
-            name=name,
-            email=email,
-            password_hash=generate_password_hash(password),
-            created_at=datetime.utcnow()
-        )
-
-        db.session.add(new_user)
-        db.session.commit()
-
-        flash("Account created successfully.", "success")
-
-        return redirect(url_for("auth.login"))
+        return start_signup(name, email, password)
 
     return render_template("register.html")
 

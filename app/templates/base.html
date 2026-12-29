@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
 
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
 
   <meta charset="UTF-8">
 
@@ -44,7 +46,13 @@
 
   {% endblock %}
 
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/aurora.css') }}">
 </head>
+
+
+
 
 <body>
 
@@ -61,6 +69,8 @@
   {% block scripts %}
 
   {% endblock %}
+  
+  <script defer src="{{ url_for('static', filename='js/site.js') }}"></script>
 
 </body>
 

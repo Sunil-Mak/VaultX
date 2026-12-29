@@ -6,3 +6,10 @@ dashboard_bp = Blueprint(
 )
 
 from . import routes
+from . import profile
+from . import notifications
+from . import share
+from . import security
+from . import library
+from . import assistant
+from . import settings

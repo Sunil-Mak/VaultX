@@ -1,0 +1,45 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Settings | VaultX{% endblock %}
+{% block content %}
+<style>
+    .set { max-width:520px; padding:28px; margin-bottom:20px; color:#e2e8f0; }
+    .set h2, .set h3 { color:inherit; margin-bottom:14px; }
+    [data-theme="light"] .set { color:#0f172a; }
+    .set label { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .set select, .set input[type=email] { padding:10px; border-radius:10px; border:1px solid #38bdf8; background:#fff; color:#0f172a; }
+    .set input[type=email] { width:100%; margin-bottom:12px; }
+    .set button { padding:11px 18px; border:0; border-radius:10px; background:#dc2626; color:#fff; cursor:pointer; }
+</style>
+
+<div class="dashboard-card set">
+    <h2>Settings</h2>
+    <label>Theme
+        <select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+    </label>
+    <label>Cursor and particle effects
+        <input type="checkbox" id="set-effects">
+    </label>
+    <small>Saved in this browser only.</small>
+</div>
+
+<div class="dashboard-card set">
+    <h3>Delete account</h3>
+    {% for category, message in get_flashed_messages(with_categories=true, category_filter=["settings-danger"]) %}
+        <p style="color:#ef4444;margin-bottom:12px">{{ message }}</p>
+    {% endfor %}
+    <p style="margin-bottom:12px">Removes your account, documents and share links. Cannot be undone.</p>
+    <form method="post" onsubmit="return confirm('Delete account and all documents permanently?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="email" name="email" placeholder="Type {{ current_user.email }} to confirm" autocomplete="off" required>
+        <button>Delete my account</button>
+    </form>
+</div>
+
+<script>
+    const theme = document.getElementById('set-theme'), fx = document.getElementById('set-effects');
+    theme.value = localStorage.getItem('theme') || 'dark';
+    fx.checked = localStorage.getItem('effects') !== 'off';
+    theme.onchange = () => { localStorage.setItem('theme', theme.value); location.reload(); };
+    fx.onchange = () => { localStorage.setItem('effects', fx.checked ? 'on' : 'off'); location.reload(); };
+</script>
+{% endblock %}

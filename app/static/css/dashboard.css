@@ -103,11 +103,11 @@
 
 .hero h1{
 
-    color:#fff;
+    color:#ffffff;
 
     font-size:44px;
 
-    line-height:1.2;
+line-height:1.2;                                                                                                                                                                                                                                                                                                                         
 
     margin-bottom:18px;
 
@@ -138,8 +138,8 @@
 -------------------------------- */
 
 .hero-buttons{
-
     display:flex;
+
 
     gap:16px;
 
