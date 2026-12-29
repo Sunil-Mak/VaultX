@@ -71,3 +71,17 @@ Open `http://127.0.0.1:5000`.
 ## Screenshots
 
 Add images to `docs/` and link them here.
+## ✅ Completed Features
+
+- User Authentication
+- Dashboard
+- Secure Upload
+- OCR Text Extraction
+- Download Documents
+- Delete Documents
+- Edit Document Details
+- User-specific Storage
+- SQLite Database
+- Dark UI
+
+
