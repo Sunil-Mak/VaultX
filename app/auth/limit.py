@@ -8,7 +8,7 @@ from flask_login import current_user
 from . import auth_bp
 
 WINDOW = 15 * 60  # seconds
-LIMITS = {"auth.login": 5, "auth.register": 5, "auth.verify": 10}
+LIMITS = {"auth.forgot": 5, "auth.reset": 10, "auth.login": 5, "auth.register": 5, "auth.verify": 10}
 attempts = {}
 
 PAGE = """<!doctype html>

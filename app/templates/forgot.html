@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reset Password | VaultX{% endblock %}
+{% block content %}
+<style>
+    .reset-card { width:min(420px,92vw); margin:auto; padding:34px; border-radius:22px; color:#e2e8f0;
+                  background:rgba(15,23,42,.85); border:1px solid rgba(255,255,255,.1); }
+    .reset-card h2 { color:#fff; margin-bottom:16px; }
+    .reset-card input { width:100%; padding:13px; margin-bottom:12px; border-radius:10px; border:1px solid #38bdf8; background:#fff; color:#0f172a; }
+    .reset-card button { width:100%; padding:13px; border:0; border-radius:10px; background:#2563eb; color:#fff; font-weight:600; cursor:pointer; }
+    .reset-card a { display:block; text-align:center; margin-top:14px; color:#38bdf8; }
+    .flash { margin-bottom:12px; color:#22c55e; }
+    .flash.reset-danger { color:#ef4444; }
+</style>
+<section class="auth-page">
+    <div class="reset-card">
+        <h2>Reset password</h2>
+        {% for category, message in get_flashed_messages(with_categories=true, category_filter=["reset-success", "reset-danger"]) %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if step == "email" %}
+                <input type="email" name="email" placeholder="Your email" required>
+                <button>Send code</button>
+            {% else %}
+                <input type="text" name="code" placeholder="6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+                <input type="password" name="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+                <input type="password" name="confirm" placeholder="Repeat new password" autocomplete="new-password" required>
+                <button>Change password</button>
+            {% endif %}
+        </form>
+        <a href="{{ url_for('auth.login') }}">Back to sign in</a>
+    </div>
+</section>
+{% endblock %}

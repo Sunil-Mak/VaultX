@@ -29,6 +29,7 @@
     {% endfor %}
     <p style="margin-bottom:12px">Removes your account, documents and share links. Cannot be undone.</p>
     <form method="post" onsubmit="return confirm('Delete account and all documents permanently?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="csrf" value="{{ csrf }}">
         <input type="email" name="email" placeholder="Type {{ current_user.email }} to confirm" autocomplete="off" required>
         <button>Delete my account</button>

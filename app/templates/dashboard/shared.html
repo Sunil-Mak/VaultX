@@ -13,6 +13,7 @@
 <div class="dashboard-card share">
     <h2>Share a document</h2>
     <form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="csrf" value="{{ csrf }}">
         <select name="document_id" required>
             {% for d in documents %}<option value="{{ d.id }}">{{ d.original_name }}</option>{% endfor %}
@@ -42,6 +43,7 @@
             <span>{{ doc.original_name }}</span>
             <small>{{ 'Expires' if active else 'Expired' }} {{ link.expires_at | ist }} IST</small>
             <form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="csrf" value="{{ csrf }}">
                 <button name="revoke" value="{{ link.id }}">Revoke</button>
             </form>
