@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Email | VaultX{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card" style="max-width:420px;margin:auto">
+        <h2>Check your email</h2>
+        <p class="subtitle">We sent a 6-digit code to {{ email }}</p>
+
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST" class="auth-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="input-group">
+                <label>Verification code</label>
+                <div class="input-box">
+                    <input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}"
+                           maxlength="6" autocomplete="one-time-code" required>
+                </div>
+            </div>
+            <button type="submit" class="register-btn">Verify</button>
+        </form>
+    </div>
+</section>
+<style>
+    .flash { margin-bottom:12px; color:#22c55e; }
+    .flash.danger { color:#ef4444; }
+</style>
+{% endblock %}

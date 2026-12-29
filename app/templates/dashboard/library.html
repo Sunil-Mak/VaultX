@@ -1,0 +1,56 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Documents | VaultX{% endblock %}
+{% block content %}
+<style>
+    .lib { display:grid; grid-template-columns:200px minmax(0,1fr) 280px; gap:16px; align-items:start; }
+    .lib .dashboard-card { padding:16px; margin:0; }
+    .lib a { color:inherit; text-decoration:none; }
+    .lib .row { display:flex; justify-content:space-between; gap:10px; padding:11px 12px; border-radius:10px; overflow-wrap:anywhere; }
+    .lib .row.on, .lib .row:hover { background:rgba(56,189,248,.16); }
+    .lib input { width:100%; padding:11px; margin-bottom:10px; border-radius:10px; border:1px solid #8886; background:transparent; color:inherit; }
+    .lib .btn { display:inline-block; margin:4px 4px 0 0; padding:9px 14px; border-radius:999px; border:1px solid #38bdf8; background:none; color:inherit; cursor:pointer; }
+    @media (max-width:1100px) { .lib { grid-template-columns:1fr; } }
+</style>
+
+<div class="lib">
+    <div class="dashboard-card">
+        <a class="row {{ 'on' if not cat }}" href="{{ url_for('dashboard.library') }}"><span>All files</span><span>{{ total }}</span></a>
+        {% for name, count in categories.items() %}
+            <a class="row {{ 'on' if cat == name }}" href="{{ url_for('dashboard.library', cat=name) }}"><span>{{ name }}</span><span>{{ count }}</span></a>
+        {% endfor %}
+        <a class="btn" href="{{ url_for('documents.upload') }}">+ Upload</a>
+    </div>
+
+    <div class="dashboard-card">
+        <form>
+            {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+            <input type="search" name="find" value="{{ find }}" placeholder="Search in documents..." autocomplete="off">
+        </form>
+        {% for d in docs %}
+            <a class="row {{ 'on' if selected and d.id == selected.id }}" href="{{ url_for('dashboard.library', id=d.id, cat=cat or none, find=find or none) }}">
+                <span>{{ d.original_name }}</span>
+                <small>{{ d.uploaded_at.strftime('%d %b %Y') if d.uploaded_at else '' }}</small>
+            </a>
+        {% else %}
+            <p>No documents found.</p>
+        {% endfor %}
+    </div>
+
+    <div class="dashboard-card">
+        {% if selected %}
+            <h3 style="overflow-wrap:anywhere">{{ selected.original_name }}</h3>
+            <p>{{ selected.category or 'Other' }} · {{ ((selected.file_size or 0) / 1024) | round(1) }} KB</p>
+            <p style="margin:12px 0">{{ selected.ai_summary or (selected.extracted_text or 'No summary yet.') | truncate(300) }}</p>
+            <a class="btn" href="{{ url_for('documents.view', document_id=selected.id) }}">Open</a>
+            <a class="btn" href="{{ url_for('documents.download', document_id=selected.id) }}">Download</a>
+            <form method="post" action="{{ url_for('documents.delete', document_id=selected.id) }}"
+                  onsubmit="return confirm('Delete this document permanently?')" style="display:inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn">Delete</button>
+            </form>
+        {% else %}
+            <p>Select a document.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,10 @@
 import json
-from google.genai.errors import ServerError
+
 from flask import current_app
+from google import genai
+from google.genai.errors import ServerError
+
+MODEL = "gemini-3.5-flash"
 
 
 def analyze_document(text):
@@ -12,9 +16,9 @@ Analyze document.
 Return JSON only.
 
 {{
-  "summary": "",
-  "category": "",
-  "confidence": 0
+"summary": "",
+"category": "",
+"confidence": 0
 }}
 
 Document:
@@ -22,6 +26,10 @@ Document:
 """
 
     try:
+        client = genai.Client(
+            api_key=current_app.config["GEMINI_API_KEY"]
+        )
+
         response = client.models.generate_content(
             model=MODEL,
             contents=prompt,
@@ -50,4 +58,5 @@ Document:
             "summary": "AI analysis failed.",
             "category": "Unknown",
             "confidence": 0
-        }
+        }   
+        

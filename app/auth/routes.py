@@ -1,12 +1,13 @@
 from datetime import datetime
 
-from flask import render_template, request, redirect, url_for, flash
-from flask_login import login_user, logout_user, login_required
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import flash, redirect, render_template, request, url_for
+from flask_login import login_required, login_user, logout_user
+from werkzeug.security import check_password_hash, generate_password_hash
 
-from . import auth_bp
 from ..extensions import db
 from ..models import User
+from . import auth_bp
+from .verify import start_signup
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -63,19 +64,7 @@ def register():
             flash("Email already registered.", "warning")
             return redirect(url_for("auth.register"))
 
-        new_user = User(
-            name=name,
-            email=email,
-            password_hash=generate_password_hash(password),
-            created_at=datetime.utcnow()
-        )
-
-        db.session.add(new_user)
-        db.session.commit()
-
-        flash("Account created successfully.", "success")
-
-        return redirect(url_for("auth.login"))
+        return start_signup(name, email, password)
 
     return render_template("register.html")
 

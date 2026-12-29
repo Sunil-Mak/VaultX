@@ -1,17 +1,20 @@
 from flask import Flask
-from .ai import ai_bp
+from flask_wtf import CSRFProtect
 
 from config import Config
 from .extensions import db, login_manager
+
 
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
     db.init_app(app)
+    CSRFProtect(app)
     login_manager.init_app(app)
 
     from .auth import auth_bp
+    
     from .dashboard import dashboard_bp
     from .documents import documents_bp
 

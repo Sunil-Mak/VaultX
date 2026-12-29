@@ -631,3 +631,12 @@ VaultX | Your Intelligent Digital Identity Vault
 
 
 {% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/effects.js') }}"></script>
+<script src="{{ url_for('static', filename='js/advanced.js') }}"></script>
+{% endblock %}
